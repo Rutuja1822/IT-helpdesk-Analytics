@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IT Helpdesk Analytics</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            background: #f4f4f9; 
+            padding: 20px; 
+        }
+        h1 { 
+            color: #2c3e50; 
+            text-align: center; 
+        }
+        .container { 
+            display: flex; 
+            justify-content: space-around; 
+            flex-wrap: wrap; 
+        }
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            margin: 10px; 
+            min-width: 150px; 
+            text-align: center;
+        }
+        .card h3 { 
+            margin: 0; 
+            color: #7f8c8d; 
+            font-size: 14px; 
+        }
+        .card p { 
+            font-size: 32px; 
+            font-weight: bold; 
+            margin: 5px 0; 
+            color: #2c3e50; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: white; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+        }
+        th { 
+            background: #3498db; 
+            color: white; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        td { 
+            padding: 10px; 
+            border-bottom: 1px solid #ddd; 
+        }
+        tr:hover { 
+            background-color: #f5f5f5; 
+        }
+        .high { 
+            color: red; 
+            font-weight: bold; 
+        }
+        .medium { 
+            color: orange; 
+            font-weight: bold; 
+        }
+        .low { 
+            color: green; 
+            font-weight: bold; 
+        }
+        .footer {
+            text-align: center; 
+            color: grey; 
+            margin-top: 30px;
+            font-size: 14px;
+        }
+        .filter-box {
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin: 20px 0; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        select {
+            padding: 8px 15px; 
+            border-radius: 5px; 
+            border: 1px solid #ccc; 
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        select:hover {
+            border-color: #3498db;
+        }
+    </style>
+    <script>
+        function filterPriority() {
+            var selected = document.getElementById('priorityFilter').value;
+            var rows = document.querySelectorAll('#priorityTable tbody tr');
+            rows.forEach(function(row) {
+                var priorityCell = row.cells[0];
+                if (selected === 'All' || priorityCell.innerText === selected) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>📊 IT Helpdesk Dashboard</h1>
+
+    <div class="container">
+        <div class="card">
+            <h3>Total Tickets</h3>
+            <p>503</p>
+        </div>
+        <div class="card">
+            <h3>Top Agent</h3>
+            <p>Bob</p>
+        </div>
+        <div class="card">
+            <h3>Pending / Open</h3>
+            <p>346</p>
+        </div>
+    </div>
+
+    <h2>🏆 Agent Performance</h2>
+    <table>
+        <tr>
+            <th>Agent</th>
+            <th>Tickets Resolved</th>
+        </tr>
+        <tr><td>Bob</td><td>162</td></tr><tr><td>Diana</td><td>125</td></tr><tr><td>Alice</td><td>110</td></tr><tr><td>Charlie</td><td>103</td></tr><tr><td>Rutuja</td><td>3</td></tr>
+    </table>
+
+    <div class="filter-box">
+        <label for="priorityFilter" style="font-weight: bold; margin-right: 10px;">🔍 Filter by Priority:</label>
+        <select id="priorityFilter" onchange="filterPriority()">
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+    </div>
+
+    <h2>⚠️ Issues by Priority</h2>
+    <table id="priorityTable">
+        <thead>
+            <tr><th>Priority</th><th>Count</th></tr>
+        </thead>
+        <tbody>
+            <tr><td class='high'>High</td><td>169</td></tr><tr><td class='low'>Low</td><td>146</td></tr><tr><td class='medium'>Medium</td><td>188</td></tr>
+        </tbody>
+    </table>
+
+    <h2>📌 Ticket Status</h2>
+    <table>
+        <tr>
+            <th>Status</th>
+            <th>Count</th>
+        </tr>
+        <tr><td>Closed</td><td>157</td></tr><tr><td>Pending</td><td>161</td></tr><tr><td>Resolved</td><td>185</td></tr>
+    </table>
+
+    <div class="footer">
+        Done By Rutuja Pandure😉
+    </div>
+</body>
+</html>
